@@ -23,19 +23,34 @@ Shader& Shader::operator=(Shader&& other) noexcept {
 	return *this;
 }
 
+static const char* ShaderTypeName(GLuint type) {
+	switch (type) {
+	case GL_VERTEX_SHADER: return "VERTEX";
+	case GL_FRAGMENT_SHADER: return "FRAGMENT";
+	case GL_COMPUTE_SHADER: return "COMPUTE";
+	case GL_GEOMETRY_SHADER: return "GEOMETRY";
+	default: return "UNKNOWN";
+	}
+}
+
 void Shader::AddShader(GLuint type, const std::string& source)
 {
 	GLCall(unsigned int id = glCreateShader(type));
 	const char* sourceRaw = source.c_str();
 	GLCall(glShaderSource(id, 1, &sourceRaw, NULL));
 	GLCall(glCompileShader(id));
-	int  success;
-	char infoLog[512];
+	int  success = 0;
+	char infoLog[512] = {};
 	glGetShaderiv(id, GL_COMPILE_STATUS, &success);
 	if (!success)
 	{
 		glGetShaderInfoLog(id, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+		std::cout << "ERROR::SHADER::" << ShaderTypeName(type)
+		          << "::COMPILATION_FAILED\n" << infoLog << std::endl;
+		if (source.empty()) {
+			std::cout << "  (source was empty - check that the shader file exists "
+			             "and is copied next to the executable)" << std::endl;
+		}
 	}
 	shaders.push_back(id);
 }
@@ -49,13 +64,13 @@ void Shader::CompileShader() {
 		GLCall(glAttachShader(m_programID, id));
 	}
 	GLCall(glLinkProgram(m_programID));
-	int  success;
-	char infoLog[512];
-	glGetShaderiv(m_programID, GL_COMPILE_STATUS, &success);
+	int  success = 0;
+	char infoLog[512] = {};
+	glGetProgramiv(m_programID, GL_LINK_STATUS, &success);
 	if (!success)
 	{
-		glGetShaderInfoLog(m_programID, 512, NULL, infoLog);
-		std::cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << std::endl;
+		glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
+		std::cout << "ERROR::SHADER::PROGRAM::LINK_FAILED\n" << infoLog << std::endl;
 	}
 	for (unsigned int id : shaders) {
 		GLCall(glDetachShader(m_programID, id));

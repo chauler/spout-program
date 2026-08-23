@@ -28,7 +28,7 @@ void main()
     memoryBarrierShared();
     barrier();
     //First thread of each group tallies up edges and averages the luminance
-    if(gl_LocalInvocationID == 0)
+    if(gl_LocalInvocationID == uvec3(0))
     {
         uint edgeTotals[5] = uint[5](0, 0, 0, 0, 0);
         uint avgLum = 0;

@@ -1,3 +1,7 @@
+#ifdef _WIN32
+// ============================================================================
+// Windows implementation (Spout2 library) - original code, unchanged.
+// ============================================================================
 #include <SpoutLibrary/SpoutLibrary.h>
 #include "SpoutSource.h"
 #include "Renderer.h"
@@ -55,3 +59,21 @@ std::vector<std::string> SpoutSource::EnumerateTargets() {
     }
     return targets;
 }
+
+SpoutSource::~SpoutSource() {
+    m_receiver->ReleaseReceiver();
+}
+#else
+// ============================================================================
+// Linux: the Spout protocol is Windows-only (DirectX shared textures).
+// These stubs keep the app compiling and the UI functional; the Spout
+// dropdown will simply be empty. A practical Linux substitute is NDI.
+// ============================================================================
+#include "SpoutSource.h"
+
+SpoutSource::SpoutSource(std::string name) { (void)name; }
+SpoutSource::~SpoutSource() = default;
+void SpoutSource::GetNextFrame(GLuint, GLuint) {}
+void SpoutSource::SetTargetName(std::string) {}
+std::vector<std::string> SpoutSource::EnumerateTargets() { return {}; }
+#endif

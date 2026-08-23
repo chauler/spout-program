@@ -18,3 +18,34 @@ to discuss what you would like to change.
 ## License
 
 This project uses Unlicense. Dependencies may use other licenses.
+
+## Linux support
+
+Linux builds via CMake, with platform backends selected at compile time:
+
+| Feature | Windows | Linux |
+|---|---|---|
+| Webcam input | escapi (DirectShow) | V4L2 (`src/sources/CamSource.cpp`) |
+| Spout in/out | Spout2 SDK | stubbed (protocol is DirectX-only; consider NDI) |
+| Virtual camera | Softcam driver | v4l2loopback device |
+| Windowing/render | GLFW + OpenGL | identical |
+
+```bash
+sudo apt install build-essential cmake libglfw3-dev libglew-dev libglm-dev libfreetype-dev
+cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+```
+
+The Visual Studio solution is untouched and still the reference way to build on Windows.
+
+### Headless test harness
+
+`harness/Dockerfile` builds the app and boots it under Xvfb with software GL,
+asserting the editor window renders (screenshot saved to `/out/screenshot.png`):
+
+```bash
+docker build -f harness/Dockerfile -t spout-harness .
+docker run --rm -v $(pwd)/harness-out:/out spout-harness   # exits 0 on PASS
+```
+
+Note: the virtual camera output needs the `v4l2loopback` kernel module
+(`sudo modprobe v4l2loopback`), and Spout targets are unavailable by design on Linux.

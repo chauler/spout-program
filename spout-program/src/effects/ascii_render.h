@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <memory>
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
@@ -71,7 +71,7 @@ private:
 		{8, L" .-+o$#8"},
 		//{16, L" .',:;clxokXdO0KN"},
 		{16, L" ,:;clxokXdO0KNNN"},
-		{32, L" `´¨·¸˜’:~‹°—÷¡|/+}?1u@VY©4ĞÂMÆ"}
+		{32, L" `Â´Â¨Â·Â¸Ëœâ€™:~â€¹Â°â€”Ã·Â¡|/+}?1u@VYÂ©4ÃÅ½Ã‚MÃ†"}
 	};
 	std::wstring m_charset;
 	Quad m_fullscreenQuad;

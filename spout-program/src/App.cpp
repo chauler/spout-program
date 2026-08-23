@@ -8,7 +8,9 @@
 #include <GLFW/glfw3.h>
 #include "App.h"
 #include "Texture2D.h"
+#ifdef _WIN32
 #include <SpoutLibrary/SpoutLibrary.h>
+#endif
 #include "tracy/public/tracy/Tracy.hpp"
 #include "sources/CamSource.h"
 #include "outputs/VirtualCamera.h"

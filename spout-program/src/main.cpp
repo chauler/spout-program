@@ -3,7 +3,9 @@
 #define GL_SILENCE_DEPRECATION
 #include <GL/glew.h>
 #include <GLFW/glfw3.h> // Will drag system OpenGL headers
+#ifdef _WIN32
 #include "escapi/escapi.h"
+#endif
 #include "tracy/public/tracy/Tracy.hpp"
 #include "Renderer.h"
 #include "App.h"
@@ -21,13 +23,13 @@ static void cleanup(GLFWwindow* window) {
     glfwTerminate();
 }
 
-#if defined(DEBUG)
-    int main(int argc, char** argv) {
-        return Main(argc, argv);
-    }
-#elif defined(RELEASE)
+#if defined(_WIN32) && defined(RELEASE)
     int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdLine, int cmdShow) {
         return Main(__argc, __argv);
+    }
+#else
+    int main(int argc, char** argv) {
+        return Main(argc, argv);
     }
 #endif
 
@@ -81,6 +83,8 @@ GLFWwindow* InitWindow() {
     glfwSwapInterval(1); // Enable vsync
     GLCall(glPixelStorei(GL_UNPACK_ALIGNMENT, 1));
 
+#ifdef _WIN32
     setupESCAPI();
+#endif
     return window;
 }

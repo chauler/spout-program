@@ -1,6 +1,8 @@
 #pragma once
 #include <memory>
+#ifdef _WIN32
 #include "SpoutLibrary/SpoutLibrary.h"
+#endif
 #include "Texture2D.h"
 #include "sources/ISource.h"
 #include "outputs/IOutput.h"
